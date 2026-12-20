@@ -1,0 +1,71 @@
+.app {
+  min-height: 100vh;
+  background: #171923;
+  color: #f5f0e8;
+  font-family: Georgia, serif;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 22px 5%;
+  background: #242635;
+  border-bottom: 1px solid #55516a;
+}
+
+.logo {
+  color: #e7c995;
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #c6c1d0;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #e7c995;
+}
+
+.page {
+  padding: 70px 25px;
+  text-align: center;
+}
+
+.page h1 {
+  color: #e7c995;
+  font-size: 36px;
+}
+
+.page p {
+  color: #c6c1d0;
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .page {
+    padding: 45px 18px;
+  }
+}
