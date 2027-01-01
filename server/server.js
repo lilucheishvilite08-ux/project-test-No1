@@ -1,12 +1,14 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
+import mongoose from "mongoose";
 
-dotenv.config();
+import conversationRoutes from "./routes/conversationRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
+import chatRoutes from "./routes/chatRoutes.js";
 
 const app = express();
-
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
 app.use(
   cors({
@@ -16,8 +18,12 @@ app.use(
 
 app.use(express.json());
 
+app.use("/api/auth", authRoutes);
+app.use("/api/chat", chatRoutes);
+app.use("/api/conversations", conversationRoutes);
+
 app.get("/", (req, res) => {
-  res.send("Welcome to Echoes of History API!");
+  res.send("ECHOES SERVER VERSION 2!");
 });
 
 app.get("/api/health", (req, res) => {
@@ -27,6 +33,18 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+
+    console.log("MongoDB connected successfully!");
+
+    app.listen(PORT, () => {
+      console.log(`Server running on http://localhost:${PORT}`);
+    });
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+  }
+}
+
+startServer();

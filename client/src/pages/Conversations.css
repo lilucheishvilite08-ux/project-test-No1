@@ -1,0 +1,343 @@
+.conversations-page {
+  min-height: 100vh;
+  padding: 60px 8%;
+  color: #f5dce8;
+  background:
+    radial-gradient(ellipse at top, rgba(115, 39, 76, 0.25), transparent 65%),
+    linear-gradient(135deg, #100910, #1b0d19 55%, #100910);
+}
+
+/* HEADER */
+
+.archive-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.archive-subtitle {
+  color: #d987b2;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.archive-header h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  color: #f6d5e5;
+  text-shadow: 0 0 25px rgba(220, 105, 165, 0.35);
+  margin: 0;
+}
+
+.archive-header > p:last-child {
+  color: #b99aaa;
+  font-style: italic;
+  margin-top: 15px;
+}
+
+/* EMPTY ARCHIVE */
+
+.archive-empty {
+  text-align: center;
+  margin: 100px auto;
+  color: #c5a4b7;
+}
+
+.archive-empty h2 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: normal;
+}
+
+/* CONVERSATION LIST */
+
+.conversation-list {
+  max-width: 950px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CONVERSATION CARD */
+
+.conversation-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 22px;
+  background: rgba(42, 19, 36, 0.78);
+  border: 1px solid rgba(211, 119, 168, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  overflow: hidden;
+}
+
+.conversation-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(235, 151, 197, 0.8);
+  box-shadow: 0 8px 30px rgba(190, 74, 137, 0.16);
+  background: rgba(62, 27, 51, 0.9);
+}
+
+/* PHILOSOPHER PORTRAIT */
+
+.conversation-portrait {
+  width: 115px;
+  height: 145px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 7, 13, 0.7);
+  border: 1px solid rgba(218, 137, 181, 0.3);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.conversation-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* CONVERSATION INFO */
+
+.conversation-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.philosopher-name {
+  color: #dc91b8;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.conversation-info h2 {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: normal;
+  color: #f5dce8;
+  margin: 0 0 12px;
+}
+
+.conversation-preview {
+  color: #b99eae;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 600px;
+}
+
+.conversation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #967989;
+  font-size: 12px;
+}
+
+/* DELETE BUTTON */
+
+.delete-conversation {
+  align-self: flex-start;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid rgba(218, 137, 181, 0.25);
+  color: #bd83a4;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.delete-conversation:hover {
+  color: #fff0f7;
+  border-color: #e88fbd;
+  background: rgba(194, 75, 133, 0.35);
+  box-shadow: 0 0 12px rgba(220, 105, 165, 0.3);
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .conversations-page {
+    padding: 40px 5%;
+  }
+
+  .conversation-card {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .conversation-portrait {
+    width: 75px;
+    height: 110px;
+  }
+
+  .conversation-info h2 {
+    font-size: 19px;
+  }
+
+  .conversation-preview {
+    max-width: 180px;
+  }
+
+  .conversation-meta {
+    gap: 8px;
+    flex-direction: column;
+  }
+}
+.archive-controls {
+  max-width: 950px;
+  margin: 0 auto 30px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.archive-controls input,
+.archive-controls select {
+  background: #241321;
+  color: #f5dce8;
+  border: 1px solid rgba(211, 119, 168, 0.4);
+  border-radius: 6px;
+  padding: 13px 15px;
+  font-size: 14px;
+  outline: none;
+}
+
+.archive-controls input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.archive-controls select {
+  cursor: pointer;
+}
+
+.archive-controls input:focus,
+.archive-controls select:focus {
+  border-color: #e88fbd;
+  box-shadow: 0 0 12px rgba(220, 105, 165, 0.2);
+}
+
+.archive-controls input::placeholder {
+  color: #a98a9d;
+}
+
+@media (max-width: 600px) {
+  .archive-controls {
+    flex-direction: column;
+  }
+
+  .archive-controls input,
+  .archive-controls select {
+    width: 100%;
+  }
+}
+.delete-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 2, 6, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.delete-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 30px;
+  text-align: center;
+  background: #21101e;
+  border: 1px solid #bd719b;
+  border-radius: 9px;
+  box-shadow: 0 0 40px rgba(200, 80, 145, 0.2);
+  animation: modalAppear 0.25s ease;
+}
+
+@keyframes modalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-subtitle {
+  color: #d987b2;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.delete-modal h2 {
+  color: #f5dce8;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: normal;
+}
+
+.delete-modal > p:not(.modal-subtitle) {
+  color: #b99aaa;
+  line-height: 1.7;
+}
+
+.delete-modal strong {
+  color: #e6a3c6;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.modal-buttons button {
+  padding: 12px 18px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.keep-button {
+  color: #f5dce8;
+  background: transparent;
+  border: 1px solid #9c6685;
+}
+
+.keep-button:hover {
+  background: #49243d;
+}
+
+.confirm-delete-button {
+  color: white;
+  background: #873b65;
+  border: 1px solid #d987b2;
+}
+
+.confirm-delete-button:hover {
+  background: #a64b7d;
+  box-shadow: 0 0 15px rgba(220, 105, 165, 0.3);
+}

@@ -1,0 +1,145 @@
+.visual-novel {
+  min-height: 100vh;
+  background: #160f19;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vn-scene {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 650px;
+  overflow: hidden;
+  border: 2px solid #a66b91;
+  border-radius: 10px;
+  background:
+    linear-gradient(rgba(25, 10, 25, 0.25), rgba(25, 10, 25, 0.55)),
+    url("/images/ayy.gif") center / cover no-repeat;
+  box-shadow: 0 0 30px rgba(220, 120, 180, 0.2);
+}
+
+.vn-character {
+  position: absolute;
+  bottom: 130px;
+  left: 8%;
+  height: 75%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.vn-character img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom;
+  image-rendering: pixelated;
+}
+
+.vn-dialogue {
+  position: absolute;
+  bottom: 20px;
+  left: 3%;
+  width: 94%;
+  min-height: 155px;
+  padding: 35px 25px 20px;
+  box-sizing: border-box;
+  background: rgba(30, 17, 32, 0.94);
+  border: 2px solid #c58aaf;
+  border-radius: 8px;
+  color: #f7d8e9;
+  box-shadow: 0 0 20px rgba(220, 120, 180, 0.2);
+}
+
+.vn-name {
+  position: absolute;
+  top: -20px;
+  left: 20px;
+  padding: 8px 25px;
+  background: #492b43;
+  border: 1px solid #d99ac0;
+  border-radius: 5px;
+  color: #ffe0f0;
+  font-weight: bold;
+}
+
+.vn-text {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.vn-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.vn-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  background: #211526;
+  border: 1px solid #956586;
+  border-radius: 5px;
+  color: white;
+}
+
+.vn-input button {
+  padding: 10px 20px;
+  background: #754566;
+  border: 1px solid #d99ac0;
+  border-radius: 5px;
+  color: white;
+}
+
+.vn-text {
+  max-height: 180px;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.vn-message {
+  margin-bottom: 12px;
+}
+
+.vn-message strong {
+  color: #f2a9d0;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.vn-message p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.vn-message.user strong {
+  color: #d9b4f0;
+}
+
+.vn-thinking {
+  color: #d99ac0;
+  font-style: italic;
+  animation: vn-pulse 1.2s infinite alternate;
+}
+
+.vn-error {
+  color: #ff929e;
+}
+
+.vn-input button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes vn-pulse {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,287 @@
+.home-screen {
+  position: relative;
+  min-height: 90vh;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 50px 20px;
+
+  background: #17131d;
+  color: #f0dce8;
+  text-align: center;
+}
+
+/* Moving library background */
+
+.home-background {
+  position: absolute;
+  inset: -15px;
+  z-index: 0;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transition: transform 0.15s ease-out;
+  will-change: transform;
+  pointer-events: none;
+}
+.background-float {
+  position: absolute;
+  inset: 0;
+
+  background-image: url("/images/ayy.gif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  animation: backgroundFloat 6s ease-in-out infinite;
+}
+
+@keyframes backgroundFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* Atmospheric candlelight */
+
+.home-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dust-container {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dust-particle {
+  position: absolute;
+  bottom: -10px;
+
+  background: #e8b8d0;
+  border-radius: 50%;
+
+  opacity: 0;
+
+  box-shadow:
+    0 0 5px rgba(232, 184, 208, 0.8),
+    0 0 10px rgba(217, 154, 191, 0.4);
+
+  animation: dustFloat linear infinite;
+}
+
+@keyframes dustFloat {
+  0% {
+    transform: translate(0, 0) scale(0.7);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.65;
+  }
+
+  45% {
+    transform: translate(calc(var(--drift) * 0.4), -40vh) scale(1);
+    opacity: 0.9;
+  }
+
+  70% {
+    transform: translate(calc(var(--drift) * -0.3), -75vh) scale(0.8);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: translate(var(--drift), -110vh) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.home-content {
+  position: relative;
+  z-index: 3;
+  max-width: 700px;
+  animation: appear 1.5s ease;
+}
+
+.home-eyebrow {
+  color: #d99abf;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.home-title {
+  color: #f1c9dd;
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 7vw, 76px);
+  font-weight: normal;
+  margin: 0;
+
+  text-shadow:
+    0 0 15px rgba(217, 154, 191, 0.3),
+    0 0 35px rgba(217, 154, 191, 0.15);
+
+  animation: titleFloat 5s infinite ease-in-out;
+}
+
+.home-subtitle {
+  color: #d99abf;
+  font-style: italic;
+  font-size: 19px;
+  margin-top: 15px;
+}
+
+.home-description {
+  color: #d2c1ce;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 470px;
+  margin: 25px auto 35px;
+}
+
+/* Game menu buttons */
+
+.home-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.menu-button {
+  width: 230px;
+  padding: 14px 20px;
+
+  background: rgba(48, 34, 49, 0.85);
+  border: 1px solid #815b78;
+  border-radius: 4px;
+
+  color: #f0dce8;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.menu-button:hover {
+  background: #68465f;
+  border-color: #d99abf;
+  color: white;
+  transform: scale(1.04);
+  box-shadow: 0 0 20px rgba(217, 154, 191, 0.2);
+}
+
+.primary-button {
+  background: #9d6486;
+  border-color: #d99abf;
+  color: #fff0f7;
+}
+
+.primary-button:hover {
+  background: #b77a9f;
+}
+
+/* Settings panel */
+
+.settings-panel {
+  margin-top: 25px;
+  padding: 20px;
+  background: rgba(30, 22, 34, 0.95);
+  border: 1px solid #815b78;
+  border-radius: 5px;
+}
+
+.settings-panel h2 {
+  color: #e8bbd2;
+}
+
+.settings-panel p {
+  color: #d2c1ce;
+}
+
+/* Footer */
+
+.home-footer {
+  position: absolute;
+  bottom: 18px;
+  z-index: 3;
+  color: #90758b;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* Animations */
+
+@keyframes titleFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+  .home-screen {
+    min-height: 85vh;
+    padding: 35px 18px;
+  }
+
+  .home-description {
+    font-size: 14px;
+  }
+
+  .home-eyebrow {
+    letter-spacing: 3px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .candle-glow,
+  .home-title,
+  .home-content,
+  .dust-particle {
+    animation: none;
+  }
+
+  .menu-button {
+    transition: none;
+  }
+}

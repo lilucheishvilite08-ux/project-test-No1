@@ -1,0 +1,136 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+
+  background: radial-gradient(ellipse at center, #392333, #17131d 75%);
+
+  color: #f5dce9;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 45px 35px;
+
+  background: linear-gradient(145deg, #392738, #241923);
+
+  border: 1px solid #a87594;
+  border-radius: 14px;
+
+  box-shadow:
+    0 0 25px rgba(217, 154, 191, 0.12),
+    0 10px 35px rgba(0, 0, 0, 0.4);
+
+  text-align: center;
+}
+
+.auth-decoration {
+  color: #f0b9d2;
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px rgba(232, 155, 195, 0.6);
+}
+
+.auth-card h1 {
+  color: #f0b9d2;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.auth-subtitle {
+  color: #d6a8c1;
+  margin-bottom: 35px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #e8b8d0;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  padding: 13px;
+  background: #1d1722;
+  border: 1px solid #70465f;
+  border-radius: 7px;
+
+  color: #f5dce9;
+  font-size: 0.95rem;
+  outline: none;
+
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.form-group input::placeholder {
+  color: #987b91;
+}
+
+.form-group input:focus {
+  border-color: #e8a8c8;
+  box-shadow: 0 0 10px rgba(232, 155, 195, 0.2);
+}
+
+.auth-button {
+  margin-top: 10px;
+  padding: 13px;
+
+  background: #895574;
+  color: #fff0f7;
+
+  border: 1px solid #d49ab9;
+  border-radius: 7px;
+
+  font-size: 1rem;
+  cursor: pointer;
+
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+
+.auth-button:hover {
+  background: #ad6d91;
+  box-shadow: 0 0 15px rgba(232, 155, 195, 0.3);
+}
+
+.auth-switch {
+  margin-top: 28px;
+  color: #d6a8c1;
+  font-size: 0.9rem;
+}
+
+.auth-switch a {
+  color: #f0b9d2;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+.auth-message {
+  color: #e8b5d0;
+  text-align: center;
+  margin-top: 15px;
+}
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
